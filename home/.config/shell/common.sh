@@ -19,9 +19,9 @@ esac
 
 # --- Aliases -----------------------------------------------------------------
 alias gs='git status'
-alias opus='claude --model opus'
-alias sonnet='claude --model sonnet'
-alias fable='claude --model fable'
+alias opus='claude --model opus --effort xhigh'
+alias sonnet='claude --model sonnet --effort xhigh'
+alias fable='claude --model fable --effort high'
 
 # --- pbcopy: pipe text to the LOCAL clipboard over SSH (OSC 52) --------------
 # Usage: pbcopy < file     or     some-command | pbcopy
