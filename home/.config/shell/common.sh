@@ -36,6 +36,9 @@ fi
 
 # --- tmux: attach to (or create) the "main" session on SSH logins ------------
 # Keep this last: it blocks until you detach.
-if [[ -n "$SSH_TTY" && -z "$TMUX" ]] && command -v tmux >/dev/null 2>&1; then
+# Tests SSH_CONNECTION, not SSH_TTY: OrbStack's SSH server sets only the former.
+# Editor terminals inherit SSH_CONNECTION, so they are excluded by name.
+if [[ -n "$SSH_CONNECTION" && -z "$TMUX" && -t 0 && "$TERM_PROGRAM" != zed && "$TERM_PROGRAM" != vscode ]] &&
+    command -v tmux >/dev/null 2>&1; then
     tmux new-session -A -s main
 fi
